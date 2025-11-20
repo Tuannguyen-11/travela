@@ -5,12 +5,12 @@
             <div class="image">
                 <span class="badge bgc-pink">Featured</span>
                 <a href="#" class="heart"><i class="fas fa-heart"></i></a>
-                <img src="{{ asset('admin/assets/images/gallery-tours/' . $tour->images[0] . '') }}" alt="Tour List">
+                <img src="{{ isset($tour->images[0]) && $tour->images[0] ? asset('admin/assets/images/gallery-tours/' . $tour->images[0]) : asset('admin/assets/images/gallery-tours/you_1745586621.jpg') }}" alt="Tour List">
             </div>
             <div class="content equal-content-fix">
                 <div class="destination-header">
                     <span class="location"><i class="fal fa-map-marker-alt"></i>
-                        {{ $tour->destination }}</span>
+                        {{ optional($tour)->destination ?? '' }}</span>
                     <div class="ratting">
                         @for ($i = 0; $i < 5; $i++)
                             @if ($tour->rating && $i < $tour->rating)

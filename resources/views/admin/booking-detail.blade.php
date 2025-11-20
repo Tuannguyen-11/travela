@@ -61,7 +61,7 @@
                                                     <br>182 Lê Duẩn
                                                     <br>TP Vinh, Nghệ An
                                                     <br>Phone: 1 (804) 123-9876
-                                                    <br>Email: tinhdev9@gmail.com
+                                                    <br>Email: tuannguyenht112004@gmail.com
                                                 </address>
                                             </div>
                                             <!-- /.col -->

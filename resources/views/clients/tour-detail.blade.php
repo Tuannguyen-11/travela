@@ -6,7 +6,7 @@
         <div class="container">
             <div class="banner-inner pt-15 pb-25">
                 <h2 class="page-title mb-10 aos-init aos-animate" data-aos="fade-left" data-aos-duration="1500"
-                    data-aos-offset="50">{{ $tourDetail->destination }}</h2>
+                    data-aos-offset="50">{{ optional($tourDetail)->destination ?? 'Unknown destination' }}</h2>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb justify-content-center mb-20 aos-init aos-animate" data-aos="fade-right"
                         data-aos-delay="200" data-aos-duration="1500" data-aos-offset="50">
@@ -25,27 +25,30 @@
         <div class="row gap-10 justify-content-center rel">
             <div class="col-lg-4 col-md-6">
                 <div class="gallery-item">
-                    <img src="{{ asset('admin/assets/images/gallery-tours/' . $tourDetail->images[0] . '') }}"
+                    @php
+                        $td_images = $tourDetail->images ?? [];
+                    @endphp
+                    <img src="{{ isset($td_images[0]) && $td_images[0] ? asset('admin/assets/images/gallery-tours/' . $td_images[0]) : asset('admin/assets/images/gallery-tours/you_1745586621.jpg') }}"
                         alt="Destination">
                 </div>
                 <div class="gallery-item">
-                    <img src="{{ asset('admin/assets/images/gallery-tours/' . $tourDetail->images[1] . '') }}"
+                    <img src="{{ isset($td_images[1]) && $td_images[1] ? asset('admin/assets/images/gallery-tours/' . $td_images[1]) : asset('admin/assets/images/gallery-tours/you_1745586621.jpg') }}"
                         alt="Destination">
                 </div>
             </div>
             <div class="col-lg-4 col-md-6">
                 <div class="gallery-item gallery-between">
-                    <img src="{{ asset('admin/assets/images/gallery-tours/' . $tourDetail->images[2] . '') }}"
+                    <img src="{{ isset($td_images[2]) && $td_images[2] ? asset('admin/assets/images/gallery-tours/' . $td_images[2]) : asset('admin/assets/images/gallery-tours/you_1745586621.jpg') }}"
                         alt="Destination">
                 </div>
             </div>
             <div class="col-lg-4 col-md-6">
                 <div class="gallery-item">
-                    <img src="{{ asset('admin/assets/images/gallery-tours/' . $tourDetail->images[3] . '') }}"
+                    <img src="{{ isset($td_images[3]) && $td_images[3] ? asset('admin/assets/images/gallery-tours/' . $td_images[3]) : asset('admin/assets/images/gallery-tours/you_1745586621.jpg') }}"
                         alt="Destination">
                 </div>
                 <div class="gallery-item">
-                    <img src="{{ asset('admin/assets/images/gallery-tours/' . $tourDetail->images[4] . '') }}"
+                    <img src="{{ isset($td_images[4]) && $td_images[4] ? asset('admin/assets/images/gallery-tours/' . $td_images[4]) : asset('admin/assets/images/gallery-tours/you_1745586621.jpg') }}"
                         alt="Destination">
                 </div>
             </div>
@@ -63,9 +66,9 @@
                 <div class="tour-header-content mb-15" data-aos="fade-left" data-aos-duration="1500"
                     data-aos-offset="50">
                     <span class="location d-inline-block mb-10"><i class="fal fa-map-marker-alt"></i>
-                        {{ $tourDetail->destination }}</span>
+                        {{ optional($tourDetail)->destination ?? 'Unknown destination' }}</span>
                     <div class="section-title pb-5">
-                        <h2>{{ $tourDetail->title }}</h2>
+                        <h2>{{ $tourDetail->title ?? 'Untitled tour' }}</h2>
                     </div>
                     <div class="ratting">
                         <i class="fas fa-star"></i>
@@ -96,7 +99,7 @@
             <div class="col-lg-8">
                 <div class="tour-details-content">
                     <h3>Khám phá Tours</h3>
-                    <p>{!! $tourDetail->description !!}</p>
+                    <p>{!! $tourDetail->description ?? '' !!}</p>
                     <div class="row pb-55">
                         <div class="col-md-6">
                             <div class="tour-include-exclude mt-30">
@@ -133,11 +136,11 @@
                     @php
                         $day = 1;
                     @endphp
-                    @foreach ($tourDetail->timeline as $timeline)
+                    @foreach ($tourDetail->timeline ?? [] as $timeline)
                         <div class="accordion-item">
                             <h5 class="accordion-header">
-                                <button class="accordion-button collapsed" data-bs-toggle="collapse"
-                                    data-bs-target="#collapseTwo{{ $timeline->timeLineId }}">
+                                    <button class="accordion-button collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTwo{{ $timeline->timeLineId ?? '' }}">
                                     Ngày {{ $day++ }} - {{ $timeline->title }}
                                 </button>
                             </h5>
@@ -182,9 +185,9 @@
                         </div>
                         <div class="col-md-12">
                             <div class="form-group mb-0">
-                                <button type="submit" class="theme-btn bgc-secondary style-two" id="submit-reviews"
+                                    <button type="submit" class="theme-btn bgc-secondary style-two" id="submit-reviews"
                                     data-url-checkBooking="{{ route('checkBooking') }}"
-                                    data-tourId-reviews="{{ $tourDetail->tourId }}">
+                                    data-tourId-reviews="{{ optional($tourDetail)->tourId ?? '' }}">
                                     <span data-hover="Gửi đánh giá">Gửi đánh giá</span>
                                     <i class="fal fa-arrow-right"></i>
                                 </button>
@@ -200,23 +203,23 @@
                     <div class="widget widget-booking" data-aos="fade-up" data-aos-duration="1500"
                         data-aos-offset="50">
                         <h5 class="widget-title">Tour Booking</h5>
-                        <form action="{{ route('booking', ['id' => $tourDetail->tourId]) }}" method="POST">
+                        <form action="{{ route('booking', ['id' => optional($tourDetail)->tourId ?? '']) }}" method="POST">
                             @csrf
                             <div class="date mb-25">
                                 <b>Ngày bắt đầu</b>
-                                <input type="text" value="{{ date('d-m-Y', strtotime($tourDetail->startDate)) }}"
+                                <input type="text" value="{{ $tourDetail->startDate ? date('d-m-Y', strtotime($tourDetail->startDate)) : '' }}"
                                     name="startdate" disabled>
                             </div>
                             <hr>
                             <div class="date mb-25">
                                 <b>Ngày kết thúc</b>
-                                <input type="text" value="{{ date('d-m-Y', strtotime($tourDetail->endDate)) }}"
+                                <input type="text" value="{{ $tourDetail->endDate ? date('d-m-Y', strtotime($tourDetail->endDate)) : '' }}"
                                     name="enddate" disabled>
                             </div>
                             <hr>
                             <div class="time py-5">
                                 <b>Thời gian :</b>
-                                <p>{{ $tourDetail->time }}</p>
+                                <p>{{ $tourDetail->time ?? '' }}</p>
                                 <input type="hidden" name="time">
                             </div>
                             <hr class="mb-25">
@@ -224,12 +227,12 @@
                             <ul class="tickets clearfix">
                                 <li>
                                     Người lớn <span
-                                        class="price">{{ number_format($tourDetail->priceAdult, 0, ',', '.') }} VND
+                                        class="price">{{ number_format($tourDetail->priceAdult ?? 0, 0, ',', '.') }} VND
                                     </span>
                                 </li>
                                 <li>
                                     Trẻ em <span
-                                        class="price">{{ number_format($tourDetail->priceChild, 0, ',', '.') }} VND
+                                        class="price">{{ number_format($tourDetail->priceChild ?? 0, 0, ',', '.') }} VND
                                     </span>
                                 </li>
                             </ul>
@@ -248,7 +251,7 @@
                         <h5 class="widget-title">Cần trợ giúp?</h5>
                         <ul class="list-style-one">
                             <li><i class="far fa-envelope"></i> <a
-                                    href="emilto:tinhdev9@gmail.com">tinhdev9@gmail.com</a></li>
+                                    href="emilto:tuannguyenht112004@gmail.com">tuannguyenht112004@gmail.com</a></li>
                             <li><i class="far fa-phone-volume"></i> <a href="callto:+000(123)45688">+000 (123) 456
                                     88</a></li>
                         </ul>

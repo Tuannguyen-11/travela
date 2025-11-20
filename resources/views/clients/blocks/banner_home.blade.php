@@ -1,12 +1,15 @@
 <!-- Hero Area Start -->
 <section class="hero-area bgc-black pt-200 rpt-120 rel z-2">
     <div class="container-fluid">
+        @php
+            $heroImage = asset('clients/assets/images/hero/vietnam.jpg');
+        @endphp
         <h1 class="hero-title" style="font-size: 150px;  max-width: 5100px; margin: 0 auto; line-height: 1;"
             data-aos="flip-up" data-aos-delay="50" data-aos-duration="1500" data-aos-offset="50">
-            Travel Việt Nam
+            Anh Tuấn Travel
         </h1>
         <div class="main-hero-image bgs-cover"
-            style="background-image: url({{ asset('clients/assets/images/hero/vietnam.jpg') }});">
+            style="background-image: url('{{ $heroImage }}');">
         </div>
     </div>
     <form action="{{ route('search') }}" method="GET" id="search_form">

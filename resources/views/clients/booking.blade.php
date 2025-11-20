@@ -47,7 +47,7 @@
                     <div class="input__quanlity">
                         <button type="button" class="quantity-btn">-</button>
                         <input type="number" class="quantity-input" value="1" min="1" id="numAdults"
-                            name="numAdults" data-price-adults="{{ $tour->priceAdult }}" readonly>
+                            name="numAdults" data-price-adults="{{ optional($tour)->priceAdult ?? 0 }}" readonly>
                         <button type="button" class="quantity-btn">+</button>
                     </div>
                 </div>
@@ -57,7 +57,7 @@
                     <div class="input__quanlity">
                         <button type="button" class="quantity-btn">-</button>
                         <input type="number" class="quantity-input" value="0" min="0" id="numChildren"
-                            name="numChildren" data-price-children="{{ $tour->priceChild }}" readonly>
+                            name="numChildren" data-price-children="{{ optional($tour)->priceChild ?? 0 }}" readonly>
                         <button type="button" class="quantity-btn">+</button>
                     </div>
                 </div>
@@ -104,12 +104,12 @@
         <div class="booking-summary">
             <div class="summary-section">
                 <div>
-                    <p>Mã tour : {{ $tour->tourId }}</p>
-                    <input type="hidden" name="tourId" id="tourId" value="{{ $tour->tourId }}">
-                    <h5 class="widget-title">{{ $tour->title }}</h5>
-                    <p>Ngày khởi hành : {{ date('d-m-Y', strtotime($tour->startDate)) }}</p>
-                    <p>Ngày kết thúc : {{ date('d-m-Y', strtotime($tour->endDate)) }}</p>
-                    <p class="quantityAvailable">Số chỗ còn nhận : {{ $tour->quantity }}</p>
+                    <p>Mã tour : {{ optional($tour)->tourId ?? 'N/A' }}</p>
+                    <input type="hidden" name="tourId" id="tourId" value="{{ optional($tour)->tourId ?? '' }}">
+                    <h5 class="widget-title">{{ optional($tour)->title ?? 'Tour không tồn tại' }}</h5>
+                    <p>Ngày khởi hành : {{ optional($tour)->startDate ? date('d-m-Y', strtotime(optional($tour)->startDate)) : 'N/A' }}</p>
+                    <p>Ngày kết thúc : {{ optional($tour)->endDate ? date('d-m-Y', strtotime(optional($tour)->endDate)) : 'N/A' }}</p>
+                    <p class="quantityAvailable">Số chỗ còn nhận : {{ optional($tour)->quantity ?? 0 }}</p>
                 </div>
 
                 <div class="order-summary">

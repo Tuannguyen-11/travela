@@ -33,7 +33,7 @@
                                     <div class="icon"><i class="fas fa-envelope"></i></div>
                                     <div class="content">
                                         <h5>Cần trợ giúp và hỗ trợ</h5>
-                                        <div class="text"><i class="far fa-envelope"></i> <a href="mailto:tinhdev9@gmail.com">tinhdev9@gmail.com</a></div>
+                                        <div class="text"><i class="far fa-envelope"></i> <a href="mailto:tuannguyenht112004@gmail.com">tuannguyenht112004@gmail.com</a></div>
                                     </div>
                                 </div>
                             </div>

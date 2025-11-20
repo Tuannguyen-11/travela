@@ -6,15 +6,20 @@ use App\Http\Controllers\Controller;
 use App\Models\admin\ToursModel;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Intervention\Image\Facades\Image;
+use Illuminate\Support\Facades\Validator;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
+
 
 class ToursManagementController extends Controller
 {
     private $tours;
+    private $imageManager;
 
     public function __construct()
     {
         $this->tours = new ToursModel();
+        $this->imageManager = new ImageManager(new Driver());
     }
     public function index()
     {
@@ -33,6 +38,25 @@ class ToursManagementController extends Controller
 
     public function addTours(Request $request)
     {
+        // Validate to ensure positive numbers
+        $validator = Validator::make($request->all(), [
+            'number'      => ['required', 'integer', 'gt:0'],
+            'price_adult' => ['required', 'numeric', 'gt:0'],
+            'price_child' => ['required', 'numeric', 'gt:0'],
+        ], [
+            'number.gt' => 'Số lượng phải là số nguyên dương.',
+            'price_adult.gt' => 'Giá người lớn phải lớn hơn 0.',
+            'price_child.gt' => 'Giá trẻ em phải lớn hơn 0.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Dữ liệu không hợp lệ',
+                'errors'  => $validator->errors(),
+            ], 422);
+        }
+
         $name = $request->input('name');
         $destination = $request->input('destination');
         $domain = $request->input('domain');
@@ -105,7 +129,7 @@ class ToursManagementController extends Controller
             $filename = preg_replace('/[^A-Za-z0-9_\-]/', '_', $originalName) . '_' . time() . '.' . $extension;
 
             // Resize hình ảnh về kích thước 400x350
-            $resizedImage = Image::make($image)->resize(400, 350);
+            $resizedImage = $this->imageManager->read($image)->resize(400, 350);
 
             // Di chuyển file vào thư mục đích
             $destinationPath = public_path('admin/assets/images/gallery-tours/');
@@ -181,12 +205,12 @@ class ToursManagementController extends Controller
         $tourId = $request->tourId;
 
         $getTour = $this->tours->getTour($tourId);
-        // Lấy ngày bắt đầu của tour và ngày hiện tại
-        $startDate = Carbon::parse($getTour->startDate); // Chuyển đổi ngày bắt đầu sang đối tượng Carbon
-        $today = Carbon::now(); // Lấy ngày hiện tại
+        // Lấy ngày bắt đầu của tour và ngày hiện tại (so sánh theo ngày, bỏ qua giờ)
+        $startDate = Carbon::parse($getTour->startDate)->startOfDay();
+        $today = Carbon::now()->startOfDay();
 
-        // Kiểm tra nếu ngày bắt đầu <= hôm nay
-        if ($startDate->lessThanOrEqualTo($today)) {
+        // Chỉ chặn khi tour đã bắt đầu trước ngày hôm nay (cho phép chỉnh sửa trong ngày khởi hành)
+        if ($startDate->lessThan($today)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Không thể chỉnh sửa vì tour đã hoặc đang diễn ra.',
@@ -231,7 +255,7 @@ class ToursManagementController extends Controller
             $filename = preg_replace('/[^A-Za-z0-9_\-]/', '_', $originalName) . '_' . time() . '.' . $extension;
 
             // Resize hình ảnh về kích thước 400x350
-            $resizedImage = Image::make($image)->resize(400, 350);
+            $resizedImage = $this->imageManager->read($image)->resize(400, 350);
 
             // Di chuyển file vào thư mục đích
             $destinationPath = public_path('admin/assets/images/gallery-tours/');
@@ -268,6 +292,24 @@ class ToursManagementController extends Controller
     public function updateTour(Request $request)
     {
         $tourId = $request->tourId;
+        // Validate to ensure positive numbers
+        $validator = Validator::make($request->all(), [
+            'number'      => ['required', 'integer', 'gt:0'],
+            'price_adult' => ['required', 'numeric', 'gt:0'],
+            'price_child' => ['required', 'numeric', 'gt:0'],
+        ], [
+            'number.gt' => 'Số lượng phải là số nguyên dương.',
+            'price_adult.gt' => 'Giá người lớn phải lớn hơn 0.',
+            'price_child.gt' => 'Giá trẻ em phải lớn hơn 0.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Dữ liệu không hợp lệ',
+                'errors'  => $validator->errors(),
+            ], 422);
+        }
         $name = $request->input('name');
         $destination = $request->input('destination');
         $domain = $request->input('domain');

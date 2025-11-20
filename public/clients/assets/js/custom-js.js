@@ -815,6 +815,25 @@ $(document).ready(function () {
         // Clear booking data after populating the form
         localStorage.removeItem("bookingData");
     }
+
+    // Nếu quay lại từ MoMo (có transactionIdMomo), hiển thị nút xác nhận để tạo booking
+    if ($('input[name="transactionIdMomo"]').length > 0) {
+        // Chắc chắn chọn lại phương thức momo và set hidden field
+        $("input[name='payment'][value='momo-payment']").prop("checked", true);
+        $("#payment_hidden").val("momo-payment");
+
+        // Ẩn nút thanh toán MoMo, hiện nút Xác nhận để gửi form tạo booking
+        $("#btn-momo-payment").hide();
+        $(".btn-submit-booking").show().removeClass("inactive").css("pointer-events", "auto");
+
+        // Tự động submit form để tạo booking sau khi thanh toán thành công
+        // Đảm bảo tổng tiền đã được tính lại
+        try { updateSummary(); } catch (e) {}
+        setTimeout(function(){
+            var form = document.querySelector('.booking-container');
+            if (form) { form.submit(); }
+        }, 400);
+    }
     // Khởi tạo tổng giá khi trang vừa tải
     updateSummary();
     toggleButtonState();

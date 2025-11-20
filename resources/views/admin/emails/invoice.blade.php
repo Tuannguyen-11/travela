@@ -1,5 +1,5 @@
 <p style="font-size: 16px; font-family: Arial, sans-serif; color: #333;">Chào {{ $invoice_booking->fullName }},</p>
-<p style="font-size: 16px; font-family: Arial, sans-serif; color: #333;">Cảm ơn bạn đã đặt tour tại Travel Việt Nam. Vui lòng xem chi tiết hóa đơn trong file đính kèm.</p>
+<p style="font-size: 16px; font-family: Arial, sans-serif; color: #333;">Cảm ơn bạn đã đặt tour tại Anh Tuấn Travel. Vui lòng xem chi tiết hóa đơn trong file đính kèm.</p>
 <p style="font-size: 16px; font-family: Arial, sans-serif; color: #333;">Chúc bạn một chuyến đi vui vẻ!</p>
 
 <div class="invoice_booking" style="border: 1px solid #ddd; padding: 20px; background-color: #f9f9f9;">
@@ -33,11 +33,11 @@
                 <div class="col-sm-4 invoice-col" style="font-size: 14px;">
                     Đến
                     <address>
-                        <strong>Công ty Travela</strong><br>
+                        <strong>Công ty Anh Tuấn Booking</strong><br>
                         182 Lê Duẩn<br>
                         TP Vinh, Nghệ An<br>
-                        Phone: 1 (804) 123-9876<br>
-                        Email: tinhdev9@gmail.com
+                        Phone: 0345453884<br>
+                        Email: tuannguyenht112004@gmail.com
                     </address>
                 </div>
                 <br>

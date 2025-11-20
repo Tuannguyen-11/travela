@@ -1,6 +1,9 @@
 <!-- footer area start -->
+@php
+    $footerBgImage = asset('clients/assets/images/backgrounds/footer-two.png');
+@endphp
 <footer class="main-footer footer-two bgp-bottom bgc-black rel z-15 pt-100 pb-115"
-    style="background-image: url({{ asset('clients/assets/images/backgrounds/footer-two.png') }});">
+    style="background-image: url('{{ $footerBgImage }}');">
     <div class="widget-area">
         <div class="container">
             <div class="row row-cols-xxl-5 row-cols-xl-4 row-cols-md-3 row-cols-2">
@@ -66,7 +69,7 @@
                         <ul class="list-style-one">
                             <li><i class="fal fa-map-marked-alt"></i> 182 Lê Duẩn, TP Vinh, Nghệ An</li>
                             <li><i class="fal fa-envelope"></i> <a
-                                    href="mailto:tinhdev9@gmail.com">tinhdev9@gmail.com</a></li>
+                                    href="mailto:tuannguyenht112004@gmail.com">tuannguyenht112004@gmail.com</a></li>
                             <li><i class="fal fa-phone-volume"></i> <a href="callto:+88012334588">+880 (123)
                                     345 88</a></li>
                         </ul>

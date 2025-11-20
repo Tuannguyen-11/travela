@@ -23,7 +23,7 @@
                     <div class="image">
                         <div class="ratting"><i class="fas fa-star"></i> {{ number_format($tour->rating, 1) }}</div>
                         <a href="#" class="heart"><i class="fas fa-heart"></i></a>
-                        <img src="{{ asset('admin/assets/images/gallery-tours/'.$tour->images[0].'')}}" alt="Destination">
+                        <img src="{{ isset($tour->images[0]) && $tour->images[0] ? asset('admin/assets/images/gallery-tours/'.$tour->images[0]) : asset('admin/assets/images/gallery-tours/you_1745586621.jpg') }}" alt="Destination">
                     </div>
                     <div class="content">
                         <span class="location"><i class="fal fa-map-marker-alt"></i> {{ $tour->destination }}</span>
@@ -127,7 +127,7 @@
                     <div class="destination-item style-two" data-aos-duration="1500" data-aos-offset="50">
                         <div class="image" style="max-height: 250px">
                             <a href="#" class="heart"><i class="fas fa-heart"></i></a>
-                            <img src="{{ asset('admin/assets/images/gallery-tours/' . $tour->images[0]) }}"
+                            <img src="{{ isset($tour->images[0]) && $tour->images[0] ? asset('admin/assets/images/gallery-tours/' . $tour->images[0]) : asset('admin/assets/images/gallery-tours/you_1745586621.jpg') }}"
                                 alt="Destination">
                         </div>
                         <div class="content">
@@ -227,10 +227,15 @@
 <!-- CTA Area start -->
 <section class="cta-area pt-100 rel z-1">
     <div class="container-fluid">
+        @php
+            $cta1 = asset('clients/assets/images/cta/cta1.jpg');
+            $cta2 = asset('clients/assets/images/cta/cta2.jpg');
+            $cta3 = asset('clients/assets/images/cta/cta3.jpg');
+        @endphp
         <div class="row">
             <div class="col-xl-4 col-md-6" data-aos="zoom-in-down" data-aos-duration="1500" data-aos-offset="50">
                 <div class="cta-item"
-                    style="background-image: url( {{ asset('clients/assets/images/cta/cta1.jpg') }});">
+                    style="background-image: url('{{ $cta1 }}');">
                     <span class="category">Khám Phá Vẻ Đẹp Văn Hóa Việt</span>
                     <h2>Tìm hiểu những giá trị văn hóa độc đáo của các vùng miền Việt Nam.</h2>
                     <a href="{{ route('tours') }}" class="theme-btn style-two bgc-secondary">
@@ -242,7 +247,7 @@
             <div class="col-xl-4 col-md-6" data-aos="zoom-in-down" data-aos-delay="50" data-aos-duration="1500"
                 data-aos-offset="50">
                 <div class="cta-item"
-                    style="background-image: url( {{ asset('clients/assets/images/cta/cta2.jpg') }});">
+                    style="background-image: url('{{ $cta2 }}');">
                     <span class="category">Bãi biển Sea</span>
                     <h2>Bãi trong xanh dạt dào ở Việt Nam</h2>
                     <a href="{{ route('tours') }}" class="theme-btn style-two">
@@ -254,7 +259,7 @@
             <div class="col-xl-4 col-md-6" data-aos="zoom-in-down" data-aos-delay="100" data-aos-duration="1500"
                 data-aos-offset="50">
                 <div class="cta-item"
-                    style="background-image: url( {{ asset('clients/assets/images/cta/cta3.jpg') }});">
+                    style="background-image: url('{{ $cta3 }}');">
                     <span class="category">Thác nước</span>
                     <h2>Thác nước lớn nhất Việt Nam</h2>
                     <a href="{{ route('tours') }}" class="theme-btn style-two bgc-secondary">

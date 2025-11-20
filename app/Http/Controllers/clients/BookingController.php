@@ -26,9 +26,18 @@ class BookingController extends Controller
 
     public function index($id)
     {
-
         $title = 'Đặt Tour';
+        if (empty($id)) {
+            Toastr()->error('Thiếu mã tour để đặt.');
+            return redirect()->route('tours');
+        }
+
         $tour = $this->tour->getTourDetail($id);
+        if (!$tour) {
+            Toastr()->error('Tour không tồn tại hoặc đã bị gỡ.');
+            return redirect()->route('tours');
+        }
+
         $transIdMomo = null; // Initialize the variable
         return view('clients.booking', compact('title', 'tour', 'transIdMomo'));
     }
@@ -101,7 +110,7 @@ class BookingController extends Controller
         /******************************* */
 
         Toastr()->success('Đặt tour thành công!', [], 'Thông báo');
-        return redirect()->route('tours', [
+        return redirect()->route('tour-booked', [
             'bookingId' => $bookingId,
             'checkoutId' => $checkoutId,
         ]);
@@ -188,17 +197,21 @@ class BookingController extends Controller
         $transIdMomo = $request->query('transId');
         // dd(session()->get('tourId'));
         $tourId = session()->get('tourId');
-        $tour = $this->tour->getTourDetail($tourId);
+        $tour = $tourId ? $this->tour->getTourDetail($tourId) : null;
         session()->forget('tourId');
         // Handle the payment response
+        if (!$tour) {
+            Toastr()->error('Không tìm thấy thông tin tour sau khi thanh toán.');
+            return redirect()->route('tours');
+        }
+
         if ($resultCode == '0') {
             $title = 'Đã thanh toán';
             return view('clients.booking', compact('title', 'tour', 'transIdMomo'));
-        } else {
-            // Payment failed, handle the error accordingly
-            $title = 'Thanh toán thất bại';
-            return view('clients.booking', compact('title', 'tour'));
         }
+        // Payment failed, handle the error accordingly
+        $title = 'Thanh toán thất bại';
+        return view('clients.booking', compact('title', 'tour'));
     }
      //Kiểm tra người dùng đã đặt và hoàn thành tour hay chưa để đánh giá
      public function checkBooking(Request $req){

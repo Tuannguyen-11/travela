@@ -3,4 +3,4 @@
 <button>
     <a href="{{ $link }}">Kích hoạt tài khoản</a>
 </button>
-<p>Trân trọng,<br>Bùi Quang Tĩnh.</p>
+<p>Trân trọng,<br>Nguyễn Anh Tuấn.</p>

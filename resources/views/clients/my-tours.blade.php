@@ -20,13 +20,13 @@
                             @endif
 
 
-                            <img src="{{ asset('admin/assets/images/gallery-tours/' . $tour->images[0] . '') }}" style="weight: 100%"
+                            <img src="{{ isset($tour->images[0]) && $tour->images[0] ? asset('admin/assets/images/gallery-tours/' . $tour->images[0]) : asset('admin/assets/images/gallery-tours/you_1745586621.jpg') }}" style="width: 100%"
                                 alt="Tour List">
                         </div>
                         <div class="content">
                             <div class="destination-header">
-                                <span class="location"><i
-                                        class="fal fa-map-marker-alt"></i>{{ $tour->destination }}</span>
+                <span class="location"><i
+                    class="fal fa-map-marker-alt"></i>{{ optional($tour)->destination ?? '' }}</span>
                                 <div class="ratting">
                                     @for ($i = 0; $i < 5; $i++)
                                         @if ($tour->rating && $i < $tour->rating)

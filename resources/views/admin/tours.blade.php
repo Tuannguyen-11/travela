@@ -145,7 +145,7 @@
                                         <label class="col-form-label col-md-3 col-sm-3  label-align">Số lượng
                                             <span>*</span></label>
                                         <div class="col-md-6 col-sm-6">
-                                            <input class="form-control" type="number" name="number" required>
+                                            <input class="form-control" type="number" name="number" min="1" step="1" inputmode="numeric" required>
                                         </div>
                                     </div>
                                     <div class="field item form-group">
@@ -153,14 +153,14 @@
                                             lớn
                                             <span>*</span></label>
                                         <div class="col-md-6 col-sm-6">
-                                            <input class="form-control" type="number" name="price_adult" required>
+                                            <input class="form-control" type="number" name="price_adult" min="1" step="1" inputmode="numeric" required>
                                         </div>
                                     </div>
                                     <div class="field item form-group">
                                         <label class="col-form-label col-md-3 col-sm-3  label-align">Giá trẻ em
                                             <span>*</span></label>
                                         <div class="col-md-6 col-sm-6">
-                                            <input class="form-control" type="number" name="price_child" required>
+                                            <input class="form-control" type="number" name="price_child" min="1" step="1" inputmode="numeric" required>
                                         </div>
                                     </div>
                                     <div class="field item form-group">
@@ -218,3 +218,37 @@
     </div>
 </div>
 @include('admin.blocks.footer')
+
+<script>
+    (function () {
+        function clampPositive(el) {
+            var v = el.value;
+            if (v === '') return;
+            var n = parseFloat(v);
+            if (isNaN(n) || n < 1) el.value = 1;
+        }
+        function preventNegativeAndExponent(e) {
+            if (e.key === '-' || e.key === 'e' || e.key === 'E' || e.key === '+') {
+                e.preventDefault();
+            }
+        }
+        function onPasteClamp(e) {
+            var data = (e.clipboardData || window.clipboardData).getData('text');
+            if (data) {
+                setTimeout(function(){ clampPositive(e.target); }, 0);
+            }
+        }
+        function onWheelBlock(e) {
+            e.preventDefault();
+        }
+        var selectors = '#edit-tour-modal input[name="number"], #edit-tour-modal input[name="price_adult"], #edit-tour-modal input[name="price_child"]';
+        document.querySelectorAll(selectors).forEach(function (el) {
+            el.addEventListener('keydown', preventNegativeAndExponent);
+            el.addEventListener('input', function(){ clampPositive(el); });
+            el.addEventListener('blur', function(){ clampPositive(el); });
+            el.addEventListener('paste', onPasteClamp);
+            el.addEventListener('wheel', onWheelBlock, { passive: false });
+            el.setAttribute('min', '1');
+        });
+    })();
+</script>
